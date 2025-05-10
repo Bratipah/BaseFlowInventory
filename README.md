@@ -14,31 +14,53 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 
 ---
 
-## ✨ Key Features
-| Feature | Description | Tech Used |
-|---------|------------|-----------|
-| **AI Sales Agent** | Processes orders via chat/voice | AgentKit, OpenAI |
-| **1-Click Invoices** | Generate & track USDC invoices | Base Smart Wallets |
-| **Inventory AI** | Auto-updates stock levels | Shopify API |
-| **Social MiniApp** | Sell directly in Farcaster | Farcaster Frames |
-| **Fiat Off-Ramp** | Instant USDC→USD cashout | Coinbase Pay |
+## ✨ Key Features & Technical Implementation
+
+### Smart Contract Integration
+- **BaseFlowCore Contract**: Handles invoicing, inventory, and payments using Solidity 0.8.19
+- **Base Sepolia Support**: Testnet integration for development and testing
+- **Wallet Integration**: RainbowKit + Wagmi for seamless wallet connectivity
+- **Type-Safe Interactions**: Using viem for robust contract interactions
+
+### Web3 Infrastructure
+- **Chain Support**: Base Mainnet and Base Sepolia testnet
+- **Wallet Management**: Multi-wallet support via RainbowKit
+- **Transaction Handling**: Optimized gas usage and transaction confirmation
+- **Contract Events**: Real-time updates for invoices and inventory changes
+
+### Frontend Architecture
+- **React 18.3**: Latest React features for optimal performance
+- **Mantine UI**: Modern component library for consistent design
+- **TailwindCSS**: Utility-first CSS for responsive layouts
+- **Framer Motion**: Smooth animations and transitions
+
+### Smart Contract Features
+| Feature | Implementation | Benefits |
+|---------|---------------|-----------|
+| **Invoice System** | ERC20 (USDC) payments | Automated payment tracking |
+| **Inventory Management** | On-chain state | Real-time stock updates |
+| **Security** | OpenZeppelin contracts | Industry-standard security |
+| **Gas Optimization** | Efficient storage | Lower transaction costs |
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technical Stack
 - **Blockchain**: Base (Smart Wallets, USDC)
-- **AI**: AgentKit, Custom Tools (Python)
-- **Frontend**: React (Farcaster MiniApps)
+- **Smart Contracts**: Solidity + OpenZeppelin
+- **Frontend**: React + Wagmi + RainbowKit
+- **State Management**: React Query
+- **UI/UX**: Mantine + TailwindCSS
+- **Animations**: Framer Motion
 - **Backend**: Node.js, Firebase
 - **APIs**: Coinbase, Shopify, WooCommerce
 
 ---
 
 ## 📌 Why BaseFlow AI?
-✅ **Zero Crypto Complexity** – AI handles wallets/gas fees  
-✅ **Plug-and-Play** – Works with existing tools (Shopify, WhatsApp)  
-✅ **Social-First** – Sell via Farcaster DMs & MiniApps  
-✅ **Enterprise-Ready** – From freelancers to e-commerce stores  
+✅ **Web3-Native Architecture** – Built for Base ecosystem  
+✅ **Type-Safe Contracts** – Robust contract interactions  
+✅ **Multi-Wallet Support** – Universal wallet compatibility  
+✅ **Real-Time Updates** – Event-driven architecture  
 
 ---
 
@@ -49,29 +71,55 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 
 ---
 
-## 🚧 Roadmap
-- **Phase 1 (MVP)**: AI Invoicing + Farcaster MiniApp (8 weeks)
-- **Phase 2**: Inventory Sync + Marketing AI (Q3 2024)
-- **Phase 3**: Global Expansion (Local fiat partners)
+## 🚧 Technical Roadmap
+- **Phase 1 (Complete)**
+  - Smart contract deployment
+  - Wallet integration
+  - Base Sepolia testing
+- **Phase 2 (In Progress)**
+  - Multi-chain support
+  - Advanced inventory tracking
+  - Marketing automation
+- **Phase 3 (Planned)**
+  - Cross-chain operations
+  - Layer 2 optimizations
+  - Global payment systems
 
 ---
 
-## 🤝 Contribute
-1. Fork the repo
-2. Check `CONTRIBUTING.md` for guidelines
-3. Submit PRs for:
-   - Farcaster Frame integrations
-   - AgentKit workflow improvements
-   - Merchant onboarding flows
+## 🤝 Development Setup
 
+1. Clone the repository:
 ```bash
 git clone https://github.com/your-repo/BaseFlowAI.git
 cd BaseFlowAI
-npm install
-npm run dev  
-
-1. Run `npm install`
-2. Run `npm run dev`
 ```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Configure environment variables:
+```env
+VITE_CONTRACT_ADDRESS=your_contract_address
+```
+
+4. Start development server:
+```bash
+npm run dev
+```
+
+## 🔧 Smart Contract Interaction
+```typescript
+// Example: Creating an invoice
+const { createInvoice } = useBaseFlow();
+await createInvoice(customerAddress, amount, dueDate, metadata);
+```
+
+## 🌐 Supported Networks
+- Base Mainnet
+- Base Sepolia (Testing)
+
 ## 📜 License
-  MIT © 2024 BaseFlow AI Team
+MIT © 2024 BaseFlow AI Team
