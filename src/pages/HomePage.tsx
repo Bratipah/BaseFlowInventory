@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Clock, MessageSquare, Wallet, Receipt, Package2, Headphones, ClipboardCheck, TrendingUp, Shield, CheckCircle, ArrowRight, Plus, Minus } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { FeatureCard } from '../components/features/FeatureCard';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
 export function HomePage() {
   const navigate = useNavigate();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -82,6 +83,9 @@ export function HomePage() {
   return <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       {/* Hero Section */}
       <header className="px-6 lg:px-8 py-24 relative overflow-hidden">
+        <div className="flex justify-end mb-4 max-w-7xl mx-auto">
+          <ConnectButton accountStatus="address" chainStatus="icon" />
+        </div>
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <motion.h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-6" initial={{
           opacity: 0,

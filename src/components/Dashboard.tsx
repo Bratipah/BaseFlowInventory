@@ -7,6 +7,7 @@ import { MarketingAgent } from './agents/MarketingAgent';
 import { MetricsWidget } from './widgets/MetricsWidget';
 import { MiniAppWidget } from './widgets/MiniAppWidget';
 import { WalletWidget } from './widgets/WalletWidget';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
 export function Dashboard() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const renderContent = () => {
@@ -28,7 +29,12 @@ export function Dashboard() {
   return <div className="flex h-screen bg-gray-50">
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       <div className="flex flex-col flex-1 overflow-hidden">
-        <Header />
+        <div className="flex items-center justify-between bg-white border-b border-gray-200 py-4 px-6">
+          <Header />
+          <div className="flex items-center space-x-4">
+            <ConnectButton accountStatus="address" chainStatus="icon" />
+          </div>
+        </div>
         <main className="flex-1 overflow-y-auto bg-gray-50">
           {renderContent()}
         </main>
