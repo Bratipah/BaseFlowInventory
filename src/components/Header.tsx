@@ -1,5 +1,7 @@
 import React from 'react';
 import { Bell, Search } from 'lucide-react';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
+
 export function Header() {
   return <header className="bg-white border-b border-gray-200 py-4 px-6">
       <div className="flex items-center justify-between">
@@ -12,10 +14,7 @@ export function Header() {
             <Bell size={20} className="text-gray-600" />
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
-          <button className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-100">
-            <div className="w-6 h-6 rounded-full bg-gradient-to-r from-blue-400 to-blue-600"></div>
-            <span className="text-sm font-medium text-gray-700">0.05 ETH</span>
-          </button>
+          <ConnectButton />
         </div>
       </div>
     </header>;
