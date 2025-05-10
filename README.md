@@ -94,7 +94,7 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-repo/BaseFlowAI.git
+git clone https://github.com/Bratipah/BaseFlowAI.git
 cd BaseFlowAI
 ```
 
