@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
-import { parseEther, formatEther } from 'viem';
+import { parseUnits, formatUnits } from 'viem';
 import { useContractWrite, useContractRead } from 'wagmi';
-import BaseFlowCore from '../contracts/BaseFlowCore.sol';
+import { BaseFlowCore } from '../../typechain-types';
 
 export function useBaseFlow() {
   const [loading, setLoading] = useState(false);
@@ -29,8 +29,9 @@ export function useBaseFlow() {
       setLoading(true);
       setError(null);
       
+      // Parse amount as USDC (6 decimals) instead of ETH (18 decimals)
       await createInvoice({
-        args: [customer, parseEther(amount), BigInt(dueDate), metadata],
+        args: [customer, parseUnits(amount, 6), BigInt(dueDate), metadata],
       });
 
     } catch (err) {
@@ -51,7 +52,7 @@ export function useBaseFlow() {
       setError(null);
       
       await updateInventory({
-        args: [itemId, BigInt(quantity), parseEther(price)],
+        args: [itemId, BigInt(quantity), parseUnits(price, 6)],
       });
 
     } catch (err) {

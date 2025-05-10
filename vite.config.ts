@@ -7,6 +7,16 @@ export default defineConfig({
   server: {
     headers: {
       'Cross-Origin-Opener-Policy': 'unsafe-none'
-    }
+    },
+    host: '0.0.0.0',
+    hmr: {
+      clientPort: 443
+    },
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      '.ngrok-free.app',
+      '.ngrok.io'
+    ]
   }
 })

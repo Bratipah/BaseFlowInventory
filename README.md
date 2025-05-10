@@ -1,4 +1,4 @@
-## BaseFlow AI - AI-Powered Merchant Operating System
+# BaseFlow AI - AI-Powered Merchant Operating System
 ---
 
 [![baseglowai.png](https://i.postimg.cc/xTPpWDtQ/baseglowai.png)](https://postimg.cc/nCC1DWyS)
@@ -21,21 +21,25 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 
 ### Smart Contract Integration
 - **BaseFlowCore Contract**: Handles invoicing, inventory, and payments using Solidity 0.8.19
-- **Base Sepolia Support**: Testnet integration for development and testing
-- **Wallet Integration**: RainbowKit + Wagmi for seamless wallet connectivity
+- **BaseFlowImplementation**: Concrete implementation of the core contract for easy deployment
+- **Base Sepolia Support**: Testnet integration with verified contracts
+- **USDC Integration**: Native stablecoin payments with 6 decimal precision
+- **Wallet Integration**: RainbowKit v2 + Wagmi v2 for seamless wallet connectivity
 - **Type-Safe Interactions**: Using viem for robust contract interactions
 
 ### Web3 Infrastructure
 - **Chain Support**: Base Mainnet and Base Sepolia testnet
-- **Wallet Management**: Multi-wallet support via RainbowKit
+- **Wallet Management**: Multi-wallet support via RainbowKit with customized UI
 - **Transaction Handling**: Optimized gas usage and transaction confirmation
 - **Contract Events**: Real-time updates for invoices and inventory changes
+- **TypeChain Integration**: Type-safe contract interactions with generated TypeScript types
 
 ### Frontend Architecture
 - **React 18.3**: Latest React features for optimal performance
 - **Mantine UI**: Modern component library for consistent design
 - **TailwindCSS**: Utility-first CSS for responsive layouts
 - **Framer Motion**: Smooth animations and transitions
+- **React Query**: Efficient data fetching and caching
 
 ### Smart Contract Features
 | Feature | Implementation | Benefits |
@@ -44,26 +48,30 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 | **Inventory Management** | On-chain state | Real-time stock updates |
 | **Security** | OpenZeppelin contracts | Industry-standard security |
 | **Gas Optimization** | Efficient storage | Lower transaction costs |
+| **Reentrancy Protection** | ReentrancyGuard | Prevents attack vectors |
+| **Access Control** | Ownable2Step | Secure ownership management |
 
 ---
 
 ## 🛠️ Technical Stack
 - **Blockchain**: Base (Smart Wallets, USDC)
-- **Smart Contracts**: Solidity + OpenZeppelin
-- **Frontend**: React + Wagmi + RainbowKit
-- **State Management**: React Query
-- **UI/UX**: Mantine + TailwindCSS
-- **Animations**: Framer Motion
-- **Backend**: Node.js, Firebase
+- **Smart Contracts**: Solidity 0.8.19 + OpenZeppelin 4.9.3
+- **Frontend**: React 18.3 + Wagmi v2 + RainbowKit v2
+- **State Management**: React Query + Wagmi Hooks
+- **UI/UX**: Mantine v7 + TailwindCSS 3.4
+- **Animations**: Framer Motion 11.5
+- **Development**: Hardhat + TypeChain + Ethers.js
 - **APIs**: Coinbase, Shopify, WooCommerce
+- **Verification**: Hardhat Verify + BaseScan
 
 ---
 
 ## 📌 Why BaseFlow AI?
 ✅ **Web3-Native Architecture** – Built for Base ecosystem  
-✅ **Type-Safe Contracts** – Robust contract interactions  
-✅ **Multi-Wallet Support** – Universal wallet compatibility  
-✅ **Real-Time Updates** – Event-driven architecture  
+✅ **Type-Safe Contracts** – Robust contract interactions with TypeChain  
+✅ **Multi-Wallet Support** – Universal wallet compatibility with RainbowKit v2  
+✅ **Real-Time Updates** – Event-driven architecture with contract events  
+✅ **Verified Contracts** – Transparent and auditable smart contracts on BaseScan
 
 ---
 
@@ -76,9 +84,9 @@ Built on Base's ecosystem with AgentKit AI and Farcaster SDKs for maximum scalab
 
 ## 🚧 Technical Roadmap
 - **Phase 1 (Complete)**
-  - Smart contract deployment
-  - Wallet integration
-  - Base Sepolia testing
+  - Smart contract deployment and verification
+  - Wallet integration with RainbowKit v2
+  - Base Sepolia testing and USDC integration
 - **Phase 2 (In Progress)**
   - Multi-chain support
   - Advanced inventory tracking
@@ -105,7 +113,13 @@ npm install
 
 3. Configure environment variables:
 ```env
+# Frontend configuration
 VITE_CONTRACT_ADDRESS=your_contract_address
+
+# Contract deployment (if deploying contracts)
+PRIVATE_KEY=your_private_key_here
+BASE_SEPOLIA_RPC=https://sepolia.base.org
+BASESCAN_API_KEY=your_basescan_api_key_here
 ```
 
 4. Start development server:
@@ -113,11 +127,25 @@ VITE_CONTRACT_ADDRESS=your_contract_address
 npm run dev
 ```
 
+5. Deploy contracts (optional):
+```bash
+npx hardhat run scripts/deploy.js --network baseSepolia
+```
+
+6. Verify contracts (optional):
+```bash
+npx hardhat verify --network baseSepolia DEPLOYED_CONTRACT_ADDRESS USDC_ADDRESS
+```
+
 ## 🔧 Smart Contract Interaction
 ```typescript
 // Example: Creating an invoice
 const { createInvoice } = useBaseFlow();
 await createInvoice(customerAddress, amount, dueDate, metadata);
+
+// Example: Updating inventory
+const { updateInventory } = useBaseFlow();
+await updateInventory(itemId, quantity, price);
 ```
 
 ## 🌐 Supported Networks
