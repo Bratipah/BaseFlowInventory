@@ -19,7 +19,10 @@
     "ethers": "^6.11.1",
     "@openzeppelin/contracts": "^5.0.1",
     "web3": "^4.5.0",
-    "@wagmi/core": "^2.6.5"
+    "@wagmi/core": "^2.6.5",
+    "@rainbow-me/rainbowkit": "^2.0.1",
+    "viem": "^2.7.9",
+    "wagmi": "^2.5.7"
   },
   "devDependencies": {
     "@types/node": "^20.11.18",
