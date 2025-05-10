@@ -1,6 +1,9 @@
 ## BaseFlow AI - AI-Powered Merchant Operating System
+---
 
-![BaseFlow AI Logo](https://via.placeholder.com/150x50?text=BaseFlow+AI)
+[![baseglowai.png](https://i.postimg.cc/xTPpWDtQ/baseglowai.png)](https://postimg.cc/nCC1DWyS)
+
+---
 
 ## 🚀 Overview
 **BaseFlow AI** is an AI-driven merchant operating system that automates:
