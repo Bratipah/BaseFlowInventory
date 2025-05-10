@@ -4,7 +4,7 @@ import { getDefaultConfig } from '@rainbow-me/rainbowkit';
 
 export const config = getDefaultConfig({
   appName: 'BaseFlow AI',
-  projectId: 'YOUR_WALLETCONNECT_PROJECT_ID', // Get from https://cloud.walletconnect.com
+  projectId: '352cc4a8584fc3f3483adfeaa376754c',
   chains: [baseSepolia, base],
   transports: {
     [base.id]: http(),
