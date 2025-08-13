@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import "@nomicfoundation/hardhat-toolbox";
 
 dotenv.config();
 
@@ -13,6 +14,11 @@ export default {
       url: BASE_SEPOLIA_RPC,
       accounts: [PRIVATE_KEY],
       chainId: 84532,
+    },
+    lisk: {
+      url: "https://rpc.sepolia-api.lisk.com",
+      accounts: [PRIVATE_KEY],
+      chainId: 4202,
     }
   },
   etherscan: {
